@@ -851,9 +851,16 @@ def begin_citizen_signup(phone):
         raise BusinessRuleError("Phone must include country code, e.g. +919876543210.")
     ph = hash_phone(phone, current_app_secret())
     existing = User.query.filter_by(phone_hash=ph).first()
-    if existing:
+    if existing and not (existing.role == ROLE_CITIZEN and existing.status == USER_STATUS_PENDING
+                         and not existing.phone_verified):
         raise BusinessRuleError("A phone-verified account already exists for this number. Please log in.", code=409)
     otp = gen_otp()
+    if existing:
+        existing.otp_hash = hash_password(otp)
+        existing.otp_expires_at = utcnow() + timedelta(minutes=OTP_TTL_MINUTES)
+        existing.otp_attempts = 0
+        audit("citizen.signup_retried", existing, "user", existing.id)
+        return existing, otp
     u = User(role=ROLE_CITIZEN, phone_hash=ph,
              phone_encrypted=encrypt_phone(phone, current_app_secret()),
              status=USER_STATUS_PENDING, phone_verified=False,
