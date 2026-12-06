@@ -3,12 +3,13 @@ from app import services
 
 
 def test_login_otp_cannot_reset_attempt_limit(citizen_client):
-    response = citizen_client.post("/api/login/citizen/verify", json={"otp": "999999"})
-    assert response.status_code == 400
-    # Ensure three wrong guesses even if the generated demo OTP happens to be 999999.
-    for _ in range(2):
-        response = citizen_client.post("/api/login/citizen/verify", json={"otp": "000001"})
-    assert response.status_code == 400
+    issued = citizen_client.post("/api/login/citizen", json={"phone": "+919888888888"})
+    assert issued.status_code == 200
+    actual_otp = issued.get_json()["demo_otp"]
+    wrong_otp = "000000" if actual_otp != "000000" else "000001"
+    for _ in range(3):
+        response = citizen_client.post("/api/login/citizen/verify", json={"otp": wrong_otp})
+        assert response.status_code == 400
     denied = citizen_client.post("/api/login/citizen", json={"phone": "+919888888888"})
     assert denied.status_code == 429
     assert "demo_otp" not in denied.get_json()
