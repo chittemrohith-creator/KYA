@@ -75,6 +75,10 @@ def api_login_citizen():
     u = User.query.filter_by(phone_hash=hash_phone(phone, secret), role=ROLE_CITIZEN).first()
     if not u or u.status != USER_STATUS_ACTIVE:
         return jsonify({"error": "No verified account for this phone. Sign up first."}), 401
+    if (u.otp_attempts >= services.OTP_MAX_ATTEMPTS
+            and services._as_utc(u.otp_expires_at) is not None
+            and utcnow() < services._as_utc(u.otp_expires_at)):
+        return jsonify({"error": "Too many incorrect attempts. Wait for the current OTP to expire."}), 429
     otp = services.gen_otp()
     u.otp_hash = services.hash_password(otp)
     u.otp_expires_at = utcnow() + timedelta(minutes=services.OTP_TTL_MINUTES)
