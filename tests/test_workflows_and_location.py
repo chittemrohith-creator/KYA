@@ -64,6 +64,7 @@ def test_map_picked_report_created_with_internal_coordinates(app, citizen_client
         "address": "",
         "location_source": "map",
         "latitude": "12.9760", "longitude": "77.6055",
+        "confirm_duplicate": "1",
     }, follow_redirects=False)
     assert r.status_code == 302
     with app.app_context():
