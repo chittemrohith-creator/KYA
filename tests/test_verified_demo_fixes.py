@@ -1,4 +1,4 @@
-﻿from app.models import CitizenPost, User
+from app.models import CitizenPost, User
 from app import services
 
 
