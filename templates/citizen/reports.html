@@ -4,7 +4,7 @@
 {% block content %}
 <h1>File a citizen report</h1>
 {{ m.flash_errors(error) }}
-<form method="post" class="card">
+<form method="post" class="card" id="report-form">
   <label>Describe the issue *</label><textarea name="body" rows="4" required>{{ form.get('body','') }}</textarea>
   <label>Category *</label>
   <select name="category">{% for c in ['road','drainage','water','electricity','telecom','sewer','other'] %}
@@ -19,12 +19,13 @@
   <label>Link to an existing project (optional)</label>
   <select name="linked_project_id"><option value="">— none —</option>
     {% for p in projects %}<option value="{{ p.id }}">{{ p.title }}</option>{% endfor %}</select>
-  <button>Submit report</button>
+  {% if dupes %}<input type="hidden" name="confirm_duplicate" value="1">{% endif %}
+  <button>{% if dupes %}Review and submit report{% else %}Submit report{% endif %}</button>
 </form>
 {% if dupes %}
-<div class="error">Possible duplicate reports near you:
-<ul>{% for d in dupes %}<li>{{ d.body[:120] }} (#{{ d.id }})</li>{% endfor %}</ul>
-Consider linking instead of re-reporting.</div>
+<div class="error" role="status">Possible duplicate reports near you. Choose one to link, or select “Submit without linking” to continue:
+<ul>{% for d in dupes %}<li><label><input type="radio" name="link_duplicate" value="{{ d.id }}" form="report-form"> {{ d.body[:120] }} (#{{ d.id }})</label></li>{% endfor %}</ul>
+</div>
 {% endif %}
 <h2>My reports</h2>
 {% for cp in reports %}
