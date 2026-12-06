@@ -2,9 +2,22 @@
 
 A municipal public-works coordination and transparency platform built with Flask, SQLAlchemy and server-rendered Jinja templates. Verified staff submit projects and official posts, the Municipal Chairman reviews them, and phone-verified citizens can report issues and follow public work.
 
-> **Current status: verified local demo.** The recovered workflow continuation and homepage road-alignment fixes are merged into `main`. Public hosting is **not approved**: the requirements in [LAUNCH.md](LAUNCH.md) remain outstanding, and production startup is intentionally blocked. Do not remove that guard to deploy the demo.
+> **Current status: verified local demo.** CivicSync includes the merged citizen-workflow fixes, refreshed homepage, and a persistent light/dark theme toggle. Public hosting is **not approved**: the requirements in [LAUNCH.md](LAUNCH.md) remain outstanding, and production startup is intentionally blocked. No public deployment has been performed. Do not remove that guard to deploy the demo.
 
-## Latest verified update — 10 October 2026
+## Website update — 6 December 2026
+
+The public website homepage now introduces CivicSync as a way to follow municipal work and decisions, explains the three-step public workflow, and uses clearer responsive spacing and headings. A keyboard-operable **Dark mode / Light mode** toggle is available in the shared navigation. Light mode remains the default; the selected theme is saved in the visitor’s browser and persists across reloads and public pages.
+
+| Verification | Result |
+|---|---|
+| Full local regression suite after website changes | **116 tests passed**, exit code 0 |
+| Existing warnings | Five `datetime.utcnow()` deprecation warnings |
+| Main public pages | All eight checked locally; each returned HTTP 200 |
+| Theme behavior | Dark-mode toggle and preference persistence checked in a desktop browser |
+
+This was a local website check, not a deployment or a full mobile, accessibility, or security audit. CivicSync remains a local demo; see [LAUNCH.md](LAUNCH.md) before considering public hosting.
+
+## Earlier application verification — 10 October 2026
 
 [PR #5](https://github.com/chittemrohith-creator/KYA/pull/5) continues the saved Qwen work on the existing application; it is not a rebuild. The workflow and road-alignment update was merged as commit [`d0c2e2c`](https://github.com/chittemrohith-creator/KYA/commit/d0c2e2c567eb754024e655ce5f3e94ea84f27c82).
 
@@ -190,11 +203,11 @@ Tests use isolated temporary SQLite databases and synthetic accounts; they do no
 - Bright-theme contracts, no-JavaScript reveal fallback, reduced-motion behavior and shared isometric road/building geometry.
 - The production-startup refusal guard.
 
-The current verified checkpoint is **113 passing tests**. Automated tests and the limited browser checks above do not replace a complete production security/accessibility review.
+The latest website regression run passed **116 tests**; the earlier application-only checkpoint recorded 113. Automated tests and the limited browser checks above do not replace a complete production security/accessibility review.
 
 ## UI and accessibility boundaries
 
-The interface uses a light warm-white canvas, sky-blue/teal accents, system fonts and rounded cards. Homepage decorative parallax, card tilt and reveal effects are progressive enhancements; server-rendered content remains visible without JavaScript. Effects honor reduced-motion preferences, and pointer enhancements are disabled on touch devices. A skip link and visible focus styles are present.
+The interface defaults to a light warm-white canvas with sky-blue/teal accents, system fonts and rounded cards. The shared navigation includes a keyboard-operable dark-mode toggle; the selected theme is stored in the visitor’s browser and restored on later page loads. Homepage decorative parallax, card tilt and reveal effects are progressive enhancements; server-rendered content remains visible without JavaScript. Effects honor reduced-motion preferences, and pointer enhancements are disabled on touch devices. A skip link and visible focus styles are present.
 
 The road-alignment fix uses a common SVG projection and unified scene movement. Narrow-screen CSS puts the illustration in normal document flow, but complete mobile-device and accessibility end-to-end coverage remains outstanding.
 
