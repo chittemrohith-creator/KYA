@@ -20,7 +20,7 @@ def test_app_creates_and_seeds(app):
 
 
 PUBLIC_PAGES = [
-    ("/", "Municipal public works"),
+    ("/", "See the work. Follow the decisions."),
     ("/map", "Public works map"),
     ("/departments", "Roads"),
     ("/departments/roads", "Roads"),

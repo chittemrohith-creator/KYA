@@ -9,6 +9,24 @@ async function postJSON(url, data) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const themeToggle = document.querySelector(".theme-toggle");
+  const setTheme = theme => {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    if (themeToggle) {
+      themeToggle.textContent = dark ? "Light mode" : "Dark mode";
+      themeToggle.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
+      themeToggle.setAttribute("aria-pressed", String(dark));
+    }
+    try { localStorage.setItem("civicsync-theme", dark ? "dark" : "light"); } catch (_) {}
+  };
+  if (themeToggle) {
+    setTheme(document.documentElement.dataset.theme);
+    themeToggle.addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+  }
+
   // Search autocomplete on /projects page
   const box = document.getElementById("searchbox");
   if (box) {
