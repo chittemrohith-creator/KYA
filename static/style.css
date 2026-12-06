@@ -215,3 +215,40 @@ tr:hover td { background: rgba(14, 165, 233, .045); }
 }
 
 @media (min-width: 721px) and (max-width: 1000px) { .city-stage { opacity: .22; } }
+
+
+/* ---------- public homepage: clearer orientation and reading rhythm ---------- */
+.hero-eyebrow, .section-kicker {
+  margin: 0 0 .55rem; color: var(--teal); font-size: .76rem; font-weight: 800;
+  letter-spacing: .11em; text-transform: uppercase;
+}
+.hero-inner { max-width: 650px; }
+.hero h1 { max-width: 14ch; font-size: clamp(2rem, 1.45rem + 2.35vw, 3.15rem); line-height: 1.08; }
+.hero p.lede { max-width: 58ch; font-size: 1.05rem; line-height: 1.7; color: #304b64; }
+.hero-cta { margin-top: 1.35rem; }
+.hero-highlight { line-height: 1.55; }
+.hero-metrics > div { color: var(--muted); font-size: .86rem; }
+.hero-metrics b { margin-bottom: .12rem; }
+.section-heading { max-width: 720px; margin: 2.6rem 0 1.15rem; }
+.section-heading h2 { margin: 0 0 .35rem; font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); }
+.section-heading > p:last-child { margin: 0; color: var(--muted); }
+.section-heading--compact { margin-top: 2.2rem; }
+.how-section { margin: 2.7rem 0 2.2rem; }
+.how-section .section-heading { margin-top: 0; }
+.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.how-card { min-height: 180px; padding: 1.25rem 1.35rem; background: rgba(255,255,255,.88); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.how-number { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-bottom: .75rem; border-radius: 50%; background: #e2f5f1; color: var(--teal); font-size: .75rem; font-weight: 850; letter-spacing: .04em; }
+.how-card h3 { margin: 0 0 .45rem; font-size: 1.02rem; }
+.how-card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+@media (max-width: 720px) {
+  .hero h1 { max-width: 16ch; }
+  .hero p.lede { font-size: .98rem; }
+  .how-section { margin: 2rem 0 1.7rem; }
+  .how-grid { grid-template-columns: 1fr; gap: .75rem; }
+  .how-card { min-height: 0; padding: 1rem 1.1rem; }
+  .section-heading { margin: 2rem 0 1rem; }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  .how-grid { grid-template-columns: 1fr; }
+  .how-card { min-height: 0; }
+}
