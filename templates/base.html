@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}CivicSync{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='20261010-workflow-2') }}">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("civicsync-theme") || "light"; } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='20261206-dark-mode-1') }}">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -20,6 +23,7 @@
     <a href="/about">About</a>
   </div>
   <div class="auth">
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
     {% if current_user_obj %}
       {% if current_user_obj.role in ('employee','dept_head') %}<a href="/workspace">Workspace</a>
       {% elif current_user_obj.role == 'chairman' %}<a href="/chairman">Chairman Console</a>
