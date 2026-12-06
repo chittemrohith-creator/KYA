@@ -16,6 +16,10 @@ bp = Blueprint("citizen", __name__)
 citizen_required = role_required(ROLE_CITIZEN)
 
 
+class _DuplicateReviewRequired(Exception):
+    pass
+
+
 @bp.route("/dashboard")
 @citizen_required
 def dashboard():
@@ -40,6 +44,9 @@ def reports():
             category = f.get("category", "other")
             if lat is not None and lon is not None:
                 dupes = services.find_duplicate_reports(lat, lon, category)
+            if dupes and not f.get("confirm_duplicate"):
+                error = "Similar reports already exist nearby. Review them and choose whether to link before submitting."
+                raise _DuplicateReviewRequired()
             link_pid = f.get("linked_project_id") or None
             cp = services.create_citizen_post(
                 u, body=f.get("body", "").strip(), photo_url=f.get("photo_url") or None,
@@ -50,6 +57,8 @@ def reports():
             )
             db.session.commit()
             return redirect(url_for("citizen.report_page", cid=cp.id))
+        except _DuplicateReviewRequired:
+            db.session.rollback()
         except (BusinessRuleError, KeyError, ValueError) as e:
             db.session.rollback()
             error = str(e) or "Description is required."
